@@ -20,6 +20,8 @@ A LangGraph-based confirmation, clarification and scheduling workflow for a home
 
 See [one-page integration design](docs/integration_design.pdf) and [design notes](docs/INTEGRATION.md). The proposed API/webhook and telephony layer is a design, not a deployed system.
 
+PostgreSQL is the source of truth for relational bookings because foreign keys, uniqueness constraints and transactions protect scheduling integrity. MongoDB stores varying transcript and extraction document shapes with event-level logs; a SQL outbox handles reliable delivery without assuming cross-database atomicity.
+
 ## Quick start
 
 Requirements: Python 3.11+ (development tested with Python 3.12 and Windows Python 3.13), optional Docker Desktop for the actual databases.

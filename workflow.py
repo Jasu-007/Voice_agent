@@ -24,15 +24,16 @@ def build_graph(scheduler: Scheduler, extract: Extractor):
             return {"route": "human", "reason": "contact suppressed: customer opted out",
                     "messages": ["Contact suppressed."], "handoff": True}
         key = s.get("key")
+        opening = "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
         if key is None:
             return {"route": "finish", "outcome": "no_answer", "reason": "no answer; original slot retained",
                     "messages": ["No answer recorded."], "handoff": False}
         if key not in ("1", "2", "3"):
             return {"route": "finish", "outcome": "invalid_key", "reason": "invalid selection; original slot retained",
-                    "messages": ["Invalid key. Press 1 to confirm, 2 to cancel or 3 to reschedule."], "handoff": False}
+                    "messages": [opening, "Invalid key. Please try again.", opening], "handoff": False}
         if key == "2":
-            return {"route": "decision", "reason": "explicit cancellation via key 2", "messages": ["Cancellation requested."]}
-        return {"route": "detail", "messages": ["Please tell us the appliance problem, landmark and preferred time."]}
+            return {"route": "decision", "reason": "explicit cancellation via key 2", "messages": [opening, "Cancellation requested."]}
+        return {"route": "detail", "messages": [opening, "Please tell us the appliance problem, landmark and preferred time."]}
 
     def detail(s: CallState) -> dict:
         r = s.get("reply", "")
@@ -96,7 +97,7 @@ def build_graph(scheduler: Scheduler, extract: Extractor):
                 return {"outcome": "clarification_needed", "reason": v.reason, "handoff": True}
             if old and time == old.time:
                 scheduler.confirm(cid)
-                return {"outcome": "confirmed", "reason": "requested time matches existing slot"}
+                return {"outcome": "confirmed", "reason": "requested time matches existing slot", "messages": s.get("messages", []) + ["Your existing time is confirmed."]}
             candidates = sorted(x.slot_id for x in scheduler.slots.values()
                                 if x.time == time and x.slot_id not in scheduler.occupied())
             if not candidates:
@@ -105,7 +106,7 @@ def build_graph(scheduler: Scheduler, extract: Extractor):
                 return {"outcome": "slot_full", "reason": v.reason, "handoff": True,
                         "messages": s.get("messages", []) + [f"Available alternatives: {', '.join(alternatives) or 'none'}"]}
             if scheduler.reschedule(cid, candidates[0]):
-                return {"outcome": "rescheduled", "reason": v.reason}
+                return {"outcome": "rescheduled", "reason": v.reason, "messages": s.get("messages", []) + [f"Your visit is rescheduled to {time}."]}
         scheduler.review(cid, "unresolved booking intent")
         return {"outcome": "clarification_needed", "reason": v.reason, "handoff": True}
 

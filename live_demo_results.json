@@ -10,7 +10,9 @@
       "reason": "invalid selection; original slot retained",
       "handoff": false,
       "messages": [
-        "Invalid key. Press 1 to confirm, 2 to cancel or 3 to reschedule."
+        "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "Invalid key. Please try again.",
+        "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
       ]
     },
     {
@@ -32,6 +34,7 @@
       "reason": "availability unclear; ask to clarify cancel or reschedule",
       "handoff": true,
       "messages": [
+        "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
         "Please tell us the appliance problem, landmark and preferred time.",
         "A human will review this case."
       ]
@@ -44,6 +47,7 @@
       "reason": "missing or ambiguous visit details",
       "handoff": true,
       "messages": [
+        "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
         "Please tell us the appliance problem, landmark and preferred time.",
         "A human will review this case."
       ]
@@ -56,6 +60,7 @@
       "reason": "requested time is full; offer available alternatives",
       "handoff": true,
       "messages": [
+        "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
         "Please tell us the appliance problem, landmark and preferred time.",
         "Available alternatives: 14:00, 16:00",
         "A human will review this case."
@@ -69,6 +74,7 @@
       "reason": "urgent appliance safety concern",
       "handoff": true,
       "messages": [
+        "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
         "Please tell us the appliance problem, landmark and preferred time.",
         "A human will review this case."
       ]
@@ -81,6 +87,7 @@
       "reason": "FAQ has no supported answer; no price invented",
       "handoff": true,
       "messages": [
+        "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
         "Please tell us the appliance problem, landmark and preferred time.",
         "A human will review this case."
       ]
@@ -93,6 +100,7 @@
       "reason": "customer opted out; no further calls",
       "handoff": true,
       "messages": [
+        "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
         "Please tell us the appliance problem, landmark and preferred time.",
         "A human will review this case."
       ]
@@ -105,6 +113,7 @@
       "reason": "customer explicitly cancelled",
       "handoff": false,
       "messages": [
+        "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
         "Cancellation requested.",
         "Your visit is cancelled."
       ]
@@ -117,6 +126,7 @@
       "reason": "customer explicitly confirmed",
       "handoff": false,
       "messages": [
+        "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
         "Please tell us the appliance problem, landmark and preferred time.",
         "Your original visit is confirmed."
       ]
