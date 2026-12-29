@@ -1,0 +1,10 @@
+{"input": "Fridge not cooling, near station, 09:00 works", "output": {"intent": "confirm", "appliance_problem": "fridge not cooling", "landmark": "station", "preferred_time": "09:00", "urgent": false, "question": null}}
+{"input": "Please reschedule the leaking washer to 16:00, near the bank", "output": {"intent": "reschedule", "appliance_problem": "leaking washer", "landmark": "bank", "preferred_time": "16:00", "urgent": false, "question": null}}
+{"input": "Actually I won't be home tomorrow", "output": {"intent": "unavailable", "appliance_problem": null, "landmark": null, "preferred_time": null, "urgent": false, "question": null}}
+{"input": "Please cancel my appointment", "output": {"intent": "cancel", "appliance_problem": null, "landmark": null, "preferred_time": null, "urgent": false, "question": null}}
+{"input": "There is a burning smell from my microwave", "output": {"intent": "unknown", "appliance_problem": "burning smell from microwave", "landmark": null, "preferred_time": null, "urgent": true, "question": null}}
+{"input": "कूलर ठंडा नहीं कर रहा, स्कूल के पास, सुबह 11 बजे ठीक है", "output": {"intent": "confirm", "appliance_problem": "कूलर ठंडा नहीं कर रहा", "landmark": "स्कूल के पास", "preferred_time": "11:00", "urgent": false, "question": null}}
+{"input": "मेरा वॉशिंग मशीन लीक कर रहा है, मंदिर के पास, शाम 4 बजे कर दीजिए", "output": {"intent": "reschedule", "appliance_problem": "वॉशिंग मशीन लीक कर रहा है", "landmark": "मंदिर के पास", "preferred_time": "16:00", "urgent": false, "question": null}}
+{"input": "दोपहर के बाद कभी आ जाइए, शायद", "output": {"intent": "reschedule", "appliance_problem": null, "landmark": null, "preferred_time": null, "urgent": false, "question": null}}
+{"input": "मुझे फिर से कॉल मत करना", "output": {"intent": "opt_out", "appliance_problem": null, "landmark": null, "preferred_time": null, "urgent": false, "question": null}}
+{"input": "मरम्मत में कितना खर्च आएगा?", "output": {"intent": "question", "appliance_problem": null, "landmark": null, "preferred_time": null, "urgent": false, "question": "मरम्मत में कितना खर्च आएगा?"}}

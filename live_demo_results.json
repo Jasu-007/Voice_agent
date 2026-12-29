@@ -1,0 +1,143 @@
+{
+  "mode": "live_model",
+  "database": "connected",
+  "results": [
+    {
+      "case": 1,
+      "expected": "invalid_key",
+      "actual": "invalid_key",
+      "pass": true,
+      "reason": "invalid selection; original slot retained",
+      "handoff": false,
+      "messages": [
+        "Invalid key. Press 1 to confirm, 2 to cancel or 3 to reschedule."
+      ]
+    },
+    {
+      "case": 2,
+      "expected": "no_answer",
+      "actual": "no_answer",
+      "pass": true,
+      "reason": "no answer; original slot retained",
+      "handoff": false,
+      "messages": [
+        "No answer recorded."
+      ]
+    },
+    {
+      "case": 3,
+      "expected": "clarification_needed",
+      "actual": "clarification_needed",
+      "pass": true,
+      "reason": "availability unclear; ask to clarify cancel or reschedule",
+      "handoff": true,
+      "messages": [
+        "Please tell us the appliance problem, landmark and preferred time.",
+        "A human will review this case."
+      ]
+    },
+    {
+      "case": 4,
+      "expected": "clarification_needed",
+      "actual": "clarification_needed",
+      "pass": true,
+      "reason": "missing or ambiguous visit details",
+      "handoff": true,
+      "messages": [
+        "Please tell us the appliance problem, landmark and preferred time.",
+        "A human will review this case."
+      ]
+    },
+    {
+      "case": 5,
+      "expected": "slot_full",
+      "actual": "slot_full",
+      "pass": true,
+      "reason": "requested time is full; offer available alternatives",
+      "handoff": true,
+      "messages": [
+        "Please tell us the appliance problem, landmark and preferred time.",
+        "Available alternatives: 14:00, 16:00",
+        "A human will review this case."
+      ]
+    },
+    {
+      "case": 6,
+      "expected": "urgent",
+      "actual": "urgent",
+      "pass": true,
+      "reason": "urgent appliance safety concern",
+      "handoff": true,
+      "messages": [
+        "Please tell us the appliance problem, landmark and preferred time.",
+        "A human will review this case."
+      ]
+    },
+    {
+      "case": 7,
+      "expected": "unknown_faq",
+      "actual": "unknown_faq",
+      "pass": true,
+      "reason": "FAQ has no supported answer; no price invented",
+      "handoff": true,
+      "messages": [
+        "Please tell us the appliance problem, landmark and preferred time.",
+        "A human will review this case."
+      ]
+    },
+    {
+      "case": 8,
+      "expected": "opt_out",
+      "actual": "opt_out",
+      "pass": true,
+      "reason": "customer opted out; no further calls",
+      "handoff": true,
+      "messages": [
+        "Please tell us the appliance problem, landmark and preferred time.",
+        "A human will review this case."
+      ]
+    },
+    {
+      "case": 9,
+      "expected": "cancelled",
+      "actual": "cancelled",
+      "pass": true,
+      "reason": "customer explicitly cancelled",
+      "handoff": false,
+      "messages": [
+        "Cancellation requested.",
+        "Your visit is cancelled."
+      ]
+    },
+    {
+      "case": 10,
+      "expected": "confirmed",
+      "actual": "confirmed",
+      "pass": true,
+      "reason": "customer explicitly confirmed",
+      "handoff": false,
+      "messages": [
+        "Please tell us the appliance problem, landmark and preferred time.",
+        "Your original visit is confirmed."
+      ]
+    }
+  ],
+  "waitlist_allocations": [
+    [
+      "W01",
+      "T3-09:00"
+    ]
+  ],
+  "final_bookings": {
+    "T1-09:00": "C01",
+    "T1-11:00": "C02",
+    "T1-14:00": "C03",
+    "T1-16:00": "C04",
+    "T2-09:00": "C05",
+    "T2-11:00": "C06",
+    "T2-14:00": "C07",
+    "T2-16:00": "C08",
+    "T3-11:00": "C10",
+    "T3-09:00": "W01"
+  }
+}

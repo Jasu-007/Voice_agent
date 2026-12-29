@@ -1,0 +1,33 @@
+digraph RepairVisit {
+ graph [rankdir=TB,bgcolor="#ffffff",pad=.25,nodesep=.36,ranksep=.48,splines=polyline,
+  labelloc=t,label="Repair visit agent  |  LangGraph + event boundary",fontname="DejaVu Sans Bold",fontsize=18,fontcolor="#12283e"];
+ node [fontname="DejaVu Sans",shape=box,style="rounded,filled",color="#deebf0",fillcolor="#edf3f7",fontcolor="#12283e",fontsize=10,margin=".14,.10"];
+ edge [fontname="DejaVu Sans",fontsize=8.5,color="#546b7e",fontcolor="#41596a",arrowsize=.75];
+ event [label="Incoming mock call event\nStable event ID + payload hash",fillcolor="#12283e",fontcolor="#ffffff",color="#12283e"];
+ dedupe [shape=diamond,label="New event?"];
+ replay [label="Replay cached outcome\nReject conflicting payload",fillcolor="#f5e9da"];
+ calling [label="Calling Agent\nDTMF 1 confirm / 2 cancel / 3 reschedule",fillcolor="#147f79",fontcolor="#ffffff",color="#147f79"];
+ detail [label="Detail Agent\nLangChain → Pydantic schema\nFAQ retrieval + evidence check",fillcolor="#147f79",fontcolor="#ffffff",color="#147f79"];
+ decision [label="Decision Agent\nDeterministic scheduling\nSlot conflict + FIFO rules",fillcolor="#147f79",fontcolor="#ffffff",color="#147f79"];
+ human [label="Human handoff\nPreserve slot; opt-out suppresses call",fillcolor="#f7ebdb",color="#d5aa71"];
+ record [label="Commit event + booking + outbox\nPostgreSQL uniqueness + transaction",fillcolor="#12283e",fontcolor="#ffffff",color="#12283e"];
+ mongo [label="Idempotent MongoDB upsert\nTranscript, JSON, decision log"];
+ result [label="Return decision + reason\nFinal schedule + waiting list"];
+ event -> dedupe;
+ dedupe -> replay [label="known ID"];
+ dedupe -> calling [label="new"];
+ calling -> detail [label="1 / 3"];
+ calling -> decision [label="2 (explicit cancel)"];
+ calling -> record [label="wrong key / no answer"];
+ calling -> human [label="prior opt-out"];
+ detail -> record [label="supported FAQ only"];
+ detail -> human [label="urgent / ambiguous / unknown\ninvalid extraction / opt-out"];
+ detail -> decision [label="validated intent"];
+ decision -> human [label="conflict / needs clarification"];
+ decision -> record [label="confirmed / cancelled / moved"];
+ human -> record;
+ record -> mongo [label="outbox retry"];
+ mongo -> result;
+ replay -> result [style=dashed,constraint=false];
+ {rank=same; detail; decision;}
+}

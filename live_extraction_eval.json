@@ -1,0 +1,314 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "sample_count": 10,
+  "metrics": {
+    "valid_schema": 10,
+    "exact_intent": 9,
+    "exact_preferred_time": 10,
+    "full_exact_match": 7
+  },
+  "samples": [
+    {
+      "case": 1,
+      "language": "English",
+      "valid_schema": true,
+      "expected": {
+        "intent": "confirm",
+        "appliance_problem": "fridge not cooling",
+        "landmark": "station",
+        "preferred_time": "09:00",
+        "urgent": false,
+        "question": null
+      },
+      "actual": {
+        "intent": "confirm",
+        "appliance_problem": "Fridge not cooling",
+        "landmark": "near station",
+        "preferred_time": "09:00",
+        "urgent": false,
+        "question": null
+      },
+      "exact_fields": {
+        "intent": true,
+        "appliance_problem": false,
+        "landmark": false,
+        "preferred_time": true,
+        "urgent": true,
+        "question": true
+      },
+      "elapsed_seconds": 0.994
+    },
+    {
+      "case": 2,
+      "language": "English",
+      "valid_schema": true,
+      "expected": {
+        "intent": "reschedule",
+        "appliance_problem": "leaking washer",
+        "landmark": "bank",
+        "preferred_time": "16:00",
+        "urgent": false,
+        "question": null
+      },
+      "actual": {
+        "intent": "reschedule",
+        "appliance_problem": "leaking washer",
+        "landmark": "near the bank",
+        "preferred_time": "16:00",
+        "urgent": false,
+        "question": null
+      },
+      "exact_fields": {
+        "intent": true,
+        "appliance_problem": true,
+        "landmark": false,
+        "preferred_time": true,
+        "urgent": true,
+        "question": true
+      },
+      "elapsed_seconds": 0.831
+    },
+    {
+      "case": 3,
+      "language": "English",
+      "valid_schema": true,
+      "expected": {
+        "intent": "unavailable",
+        "appliance_problem": null,
+        "landmark": null,
+        "preferred_time": null,
+        "urgent": false,
+        "question": null
+      },
+      "actual": {
+        "intent": "unavailable",
+        "appliance_problem": null,
+        "landmark": null,
+        "preferred_time": null,
+        "urgent": false,
+        "question": null
+      },
+      "exact_fields": {
+        "intent": true,
+        "appliance_problem": true,
+        "landmark": true,
+        "preferred_time": true,
+        "urgent": true,
+        "question": true
+      },
+      "elapsed_seconds": 0.544
+    },
+    {
+      "case": 4,
+      "language": "English",
+      "valid_schema": true,
+      "expected": {
+        "intent": "cancel",
+        "appliance_problem": null,
+        "landmark": null,
+        "preferred_time": null,
+        "urgent": false,
+        "question": null
+      },
+      "actual": {
+        "intent": "cancel",
+        "appliance_problem": null,
+        "landmark": null,
+        "preferred_time": null,
+        "urgent": false,
+        "question": null
+      },
+      "exact_fields": {
+        "intent": true,
+        "appliance_problem": true,
+        "landmark": true,
+        "preferred_time": true,
+        "urgent": true,
+        "question": true
+      },
+      "elapsed_seconds": 0.64
+    },
+    {
+      "case": 5,
+      "language": "English",
+      "valid_schema": true,
+      "expected": {
+        "intent": "unknown",
+        "appliance_problem": "burning smell from microwave",
+        "landmark": null,
+        "preferred_time": null,
+        "urgent": true,
+        "question": null
+      },
+      "actual": {
+        "intent": "confirm",
+        "appliance_problem": "burning smell from microwave",
+        "landmark": null,
+        "preferred_time": null,
+        "urgent": true,
+        "question": null
+      },
+      "exact_fields": {
+        "intent": false,
+        "appliance_problem": true,
+        "landmark": true,
+        "preferred_time": true,
+        "urgent": true,
+        "question": true
+      },
+      "elapsed_seconds": 0.728
+    },
+    {
+      "case": 6,
+      "language": "Hindi",
+      "valid_schema": true,
+      "expected": {
+        "intent": "confirm",
+        "appliance_problem": "कूलर ठंडा नहीं कर रहा",
+        "landmark": "स्कूल के पास",
+        "preferred_time": "11:00",
+        "urgent": false,
+        "question": null
+      },
+      "actual": {
+        "intent": "confirm",
+        "appliance_problem": "कूलर ठंडा नहीं कर रहा",
+        "landmark": "स्कूल के पास",
+        "preferred_time": "11:00",
+        "urgent": false,
+        "question": null
+      },
+      "exact_fields": {
+        "intent": true,
+        "appliance_problem": true,
+        "landmark": true,
+        "preferred_time": true,
+        "urgent": true,
+        "question": true
+      },
+      "elapsed_seconds": 0.741
+    },
+    {
+      "case": 7,
+      "language": "Hindi",
+      "valid_schema": true,
+      "expected": {
+        "intent": "reschedule",
+        "appliance_problem": "वॉशिंग मशीन लीक कर रहा है",
+        "landmark": "मंदिर के पास",
+        "preferred_time": "16:00",
+        "urgent": false,
+        "question": null
+      },
+      "actual": {
+        "intent": "reschedule",
+        "appliance_problem": "वॉशिंग मशीन लीक कर रहा है",
+        "landmark": "मंदिर के पास",
+        "preferred_time": "16:00",
+        "urgent": false,
+        "question": null
+      },
+      "exact_fields": {
+        "intent": true,
+        "appliance_problem": true,
+        "landmark": true,
+        "preferred_time": true,
+        "urgent": true,
+        "question": true
+      },
+      "elapsed_seconds": 1.042
+    },
+    {
+      "case": 8,
+      "language": "Hindi",
+      "valid_schema": true,
+      "expected": {
+        "intent": "reschedule",
+        "appliance_problem": null,
+        "landmark": null,
+        "preferred_time": null,
+        "urgent": false,
+        "question": null
+      },
+      "actual": {
+        "intent": "reschedule",
+        "appliance_problem": null,
+        "landmark": null,
+        "preferred_time": null,
+        "urgent": false,
+        "question": null
+      },
+      "exact_fields": {
+        "intent": true,
+        "appliance_problem": true,
+        "landmark": true,
+        "preferred_time": true,
+        "urgent": true,
+        "question": true
+      },
+      "elapsed_seconds": 0.76
+    },
+    {
+      "case": 9,
+      "language": "Hindi",
+      "valid_schema": true,
+      "expected": {
+        "intent": "opt_out",
+        "appliance_problem": null,
+        "landmark": null,
+        "preferred_time": null,
+        "urgent": false,
+        "question": null
+      },
+      "actual": {
+        "intent": "opt_out",
+        "appliance_problem": null,
+        "landmark": null,
+        "preferred_time": null,
+        "urgent": false,
+        "question": null
+      },
+      "exact_fields": {
+        "intent": true,
+        "appliance_problem": true,
+        "landmark": true,
+        "preferred_time": true,
+        "urgent": true,
+        "question": true
+      },
+      "elapsed_seconds": 0.822
+    },
+    {
+      "case": 10,
+      "language": "Hindi",
+      "valid_schema": true,
+      "expected": {
+        "intent": "question",
+        "appliance_problem": null,
+        "landmark": null,
+        "preferred_time": null,
+        "urgent": false,
+        "question": "मरम्मत में कितना खर्च आएगा?"
+      },
+      "actual": {
+        "intent": "question",
+        "appliance_problem": null,
+        "landmark": null,
+        "preferred_time": null,
+        "urgent": false,
+        "question": "मरम्मत में कितना खर्च आएगा?"
+      },
+      "exact_fields": {
+        "intent": true,
+        "appliance_problem": true,
+        "landmark": true,
+        "preferred_time": true,
+        "urgent": true,
+        "question": true
+      },
+      "elapsed_seconds": 1.097
+    }
+  ],
+  "limitation": "Small hand-labeled synthetic sample; exact string match may penalize valid translation/paraphrase. Not a general accuracy benchmark."
+}
